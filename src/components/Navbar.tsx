@@ -1,0 +1,145 @@
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+
+const links = [
+  { to: '/', label: 'หน้าแรก' },
+  { to: '/topup', label: 'เติมเกม' },
+  { to: '/ids', label: 'ซื้อไอดี' },
+  { to: '/vouchers', label: 'บัตรของขวัญ' },
+  { to: '/orders', label: 'คำสั่งซื้อ' },
+]
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  [
+    'rounded-control px-3 py-2 text-sm font-medium transition-colors',
+    isActive
+      ? 'bg-primary/15 text-ink'
+      : 'text-mute hover:bg-surface hover:text-ink',
+  ].join(' ')
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const reduce = useReducedMotion()
+  // TODO: Task 6 — replace with the real count from CartContext.
+  const cartCount = 0
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-xl">
+      <nav
+        aria-label="เมนูหลัก"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6"
+      >
+        <Link to="/" className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="grid size-9 place-items-center rounded-control bg-linear-to-br from-primary to-hot font-display text-base text-white shadow-lg shadow-primary/30"
+          >
+            M
+          </span>
+          <span className="font-display text-base tracking-tight">Mengfan</span>
+        </Link>
+
+        <ul className="ms-auto hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <li key={link.to}>
+              <NavLink to={link.to} end={link.to === '/'} className={navLinkClass}>
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          to="/cart"
+          onClick={() => setOpen(false)}
+          className="relative ms-auto grid size-10 place-items-center rounded-control border border-line bg-surface/60 text-mute transition-colors hover:text-ink md:ms-2"
+        >
+          <span className="sr-only">ตะกร้าสินค้า</span>
+          <CartIcon />
+          {cartCount > 0 && (
+            <span className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-hot px-1 text-[11px] font-semibold text-white">
+              {cartCount}
+            </span>
+          )}
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="grid size-10 place-items-center rounded-control border border-line bg-surface/60 text-ink transition-colors hover:border-primary md:hidden"
+        >
+          <span className="sr-only">{open ? 'ปิดเมนู' : 'เปิดเมนู'}</span>
+          <span aria-hidden="true" className="relative block h-3.5 w-4.5">
+            <span
+              className={`absolute inset-x-0 top-0 h-0.5 rounded-full bg-current transition-transform ${open ? 'translate-y-1.5 rotate-45' : ''}`}
+            />
+            <span
+              className={`absolute inset-x-0 top-1.5 h-0.5 rounded-full bg-current transition-opacity ${open ? 'opacity-0' : ''}`}
+            />
+            <span
+              className={`absolute inset-x-0 top-3 h-0.5 rounded-full bg-current transition-transform ${open ? '-translate-y-1.5 -rotate-45' : ''}`}
+            />
+          </span>
+        </button>
+      </nav>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            key="mobile-menu"
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={reduce ? { opacity: 1 } : { height: 0, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.22, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-line/70 md:hidden"
+          >
+            <ul className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
+              {links.map((link) => (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    onClick={() => setOpen(false)}
+                    className={({ isActive }) =>
+                      [
+                        'block rounded-control px-3 py-2.5 text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-primary/15 text-ink'
+                          : 'text-mute hover:bg-surface hover:text-ink',
+                      ].join(' ')
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
+
+function CartIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-5"
+    >
+      <path d="M3 4h2l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.3L20 7H6" />
+      <circle cx="9.5" cy="19.5" r="1.2" />
+      <circle cx="17.5" cy="19.5" r="1.2" />
+    </svg>
+  )
+}

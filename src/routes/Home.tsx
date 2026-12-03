@@ -1,0 +1,27 @@
+import { Link } from 'react-router-dom'
+import PageShell from '../components/PageShell'
+
+export default function Home() {
+  return (
+    <PageShell
+      eyebrow="Mengfan"
+      title="เติมเกมไว ซื้อไอดีชัวร์ ในที่เดียว"
+      description="หน้าแรกกำลังจะมาใน Task 4 — ตอนนี้ใช้ตรวจสอบ layouts, เมนู และโทเคนสีทั้งโหมดสว่างและโหมดมืด"
+    >
+      <div className="flex flex-wrap gap-3">
+        <Link
+          to="/topup"
+          className="inline-flex items-center gap-2 rounded-control bg-primary px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+        >
+          เติมเลย
+        </Link>
+        <Link
+          to="/ids"
+          className="inline-flex items-center gap-2 rounded-control border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-primary"
+        >
+          ดูไอดีที่ขาย
+        </Link>
+      </div>
+    </PageShell>
+  )
+}
