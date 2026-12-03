@@ -6,12 +6,12 @@ export default function Home() {
     <PageShell
       eyebrow="Mengfan"
       title="เติมเกมไว ซื้อไอดีชัวร์ ในที่เดียว"
-      description="หน้าแรกกำลังจะมาใน Task 4 — ตอนนี้ใช้ตรวจสอบ layouts, เมนู และโทเคนสีทั้งโหมดสว่างและโหมดมืด"
+      description="หน้าแรกกำลังจะมาใน Task 4 — ตอนนี้ใช้ตรวจสอบ layouts, เมนู และโทเคนสีโหมดมืด"
     >
       <div className="flex flex-wrap gap-3">
         <Link
           to="/topup"
-          className="inline-flex items-center gap-2 rounded-control bg-primary px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="inline-flex items-center gap-2 rounded-control bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-transform hover:-translate-y-0.5 hover:bg-primary-hover"
         >
           เติมเลย
         </Link>

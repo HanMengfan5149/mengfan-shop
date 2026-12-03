@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import Mascot from './Mascot'
 
 const links = [
   { to: '/', label: 'หน้าแรก' },
@@ -14,8 +15,8 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   [
     'rounded-control px-3 py-2 text-sm font-medium transition-colors',
     isActive
-      ? 'bg-primary/15 text-ink'
-      : 'text-mute hover:bg-surface hover:text-ink',
+      ? 'bg-surface-2 text-primary'
+      : 'text-mute hover:bg-surface-2/60 hover:text-ink',
   ].join(' ')
 
 export default function Navbar() {
@@ -30,14 +31,15 @@ export default function Navbar() {
         aria-label="เมนูหลัก"
         className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:px-6"
       >
-        <Link to="/" className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="grid size-9 place-items-center rounded-control bg-linear-to-br from-primary to-hot font-display text-base text-white shadow-lg shadow-primary/30"
-          >
-            M
+        <Link
+          to="/"
+          aria-label="Mengfan หน้าแรก"
+          className="flex items-center gap-2 text-ink"
+        >
+          <Mascot className="size-8" />
+          <span className="font-display text-lg font-semibold tracking-[0.08em]">
+            MENGFAN
           </span>
-          <span className="font-display text-base tracking-tight">Mengfan</span>
         </Link>
 
         <ul className="ms-auto hidden items-center gap-1 md:flex">
@@ -53,12 +55,12 @@ export default function Navbar() {
         <Link
           to="/cart"
           onClick={() => setOpen(false)}
-          className="relative ms-auto grid size-10 place-items-center rounded-control border border-line bg-surface/60 text-mute transition-colors hover:text-ink md:ms-2"
+          className="relative ms-auto grid size-10 place-items-center rounded-control border border-line bg-surface/80 text-mute transition-colors hover:border-primary hover:text-primary md:ms-2"
         >
           <span className="sr-only">ตะกร้าสินค้า</span>
           <CartIcon />
           {cartCount > 0 && (
-            <span className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-hot px-1 text-[11px] font-semibold text-white">
+            <span className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-badge bg-danger px-1 text-[11px] font-semibold text-on-primary">
               {cartCount}
             </span>
           )}
@@ -69,7 +71,7 @@ export default function Navbar() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="grid size-10 place-items-center rounded-control border border-line bg-surface/60 text-ink transition-colors hover:border-primary md:hidden"
+          className="grid size-10 place-items-center rounded-control border border-line bg-surface/80 text-ink transition-colors hover:border-primary hover:text-primary md:hidden"
         >
           <span className="sr-only">{open ? 'ปิดเมนู' : 'เปิดเมนู'}</span>
           <span aria-hidden="true" className="relative block h-3.5 w-4.5">
@@ -108,8 +110,8 @@ export default function Navbar() {
                       [
                         'block rounded-control px-3 py-2.5 text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-primary/15 text-ink'
-                          : 'text-mute hover:bg-surface hover:text-ink',
+                          ? 'bg-surface-2 text-primary'
+                          : 'text-mute hover:bg-surface-2/60 hover:text-ink',
                       ].join(' ')
                     }
                   >

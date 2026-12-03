@@ -1,40 +1,35 @@
 @import 'tailwindcss';
 
-/* Dark is the default palette; light kicks in via prefers-color-scheme.
-   Tokens are declared once here and overridden below — never hard-code
-   hex values inside components. */
+/* Dark, warm arcade palette from DESIGN.md. Tokens are declared once here;
+   never hard-code colours inside components. */
 @theme {
   --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Unbounded', 'Prompt', ui-sans-serif, sans-serif;
+  --font-display: 'Mitr', 'Prompt', ui-sans-serif, sans-serif;
 
-  --color-bg: #0d0a1f;
-  --color-surface: #17122e;
-  --color-line: #2c2550;
-  --color-ink: #f4f0ff;
-  --color-mute: #a79fc9;
+  --color-bg: #120d0b;
+  --color-surface: #1c1411;
+  --color-surface-2: #261a15;
+  --color-line: #3a2a22;
+  --color-ink: #fff4ea;
+  --color-mute: #b8a496;
 
-  --color-primary: #7b5cff;
-  --color-hot: #ff5c7a;
-  --color-ice: #7ff0ff;
+  --color-primary: #ff6b1a;
+  --color-primary-hover: #ff8438;
+  --color-gold: #ffc83d;
+  --color-danger: #ff3d4f;
+  --color-success: #35d07f;
+  --color-on-primary: #120d0b;
 
-  --radius-control: 12px;
-  --radius-card: 20px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-badge: 999px;
+
+  --shadow-glow:
+    0 0 0 1px var(--color-primary), 0 10px 40px -10px var(--color-primary);
 }
 
 :root {
   color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-
-    --color-bg: #f6f3ff;
-    --color-surface: #ffffff;
-    --color-line: #ddd6f7;
-    --color-ink: #1a1438;
-    --color-mute: #5d5584;
-  }
 }
 
 @layer base {
@@ -56,11 +51,11 @@
 
   ::selection {
     background-color: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-on-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ice);
+    outline: 2px solid var(--color-gold);
     outline-offset: 2px;
     border-radius: 4px;
   }

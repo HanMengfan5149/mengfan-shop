@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Mascot from './Mascot'
 
 const columns = [
   {
@@ -24,34 +25,37 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="grid size-9 place-items-center rounded-control bg-linear-to-br from-primary to-hot font-display text-base text-white"
-              >
-                M
+            <Link
+              to="/"
+              aria-label="Mengfan หน้าแรก"
+              className="inline-flex items-center gap-2 text-ink"
+            >
+              <Mascot className="size-12" />
+              <span className="font-display text-lg font-semibold tracking-[0.08em]">
+                MENGFAN
               </span>
-              <span className="font-display text-base tracking-tight">Mengfan</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-mute">
               เติมเกม ซื้อไอดี และบัตรของขวัญในที่เดียว ราคาชัดเจน
               เติมไว ไม่ต้องใช้รหัสผ่านเกม
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-control border border-line bg-bg/60 px-3 py-2 text-xs text-mute">
-              <span aria-hidden="true" className="size-2 rounded-full bg-ice" />
+            <p className="mt-4 inline-flex items-center gap-2 rounded-control border border-success/30 bg-bg/60 px-3 py-2 text-xs text-mute">
+              <span aria-hidden="true" className="size-2 rounded-full bg-success" />
               เราไม่ขอรหัสผ่านเกมของคุณ ไม่ว่ากรณีใด ๆ
             </p>
           </div>
 
           {columns.map((column) => (
             <div key={column.title}>
-              <h2 className="font-display text-sm tracking-tight">{column.title}</h2>
+              <h2 className="font-display text-sm font-semibold tracking-tight text-ink">
+                {column.title}
+              </h2>
               <ul className="mt-3 space-y-2">
                 {column.links.map((link) => (
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="text-sm text-mute transition-colors hover:text-ink"
+                      className="text-sm text-mute transition-colors hover:text-primary"
                     >
                       {link.label}
                     </Link>
