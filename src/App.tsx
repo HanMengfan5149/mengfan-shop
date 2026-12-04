@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import AccountDetail from './routes/AccountDetail'
 import Cart from './routes/Cart'
+import Dev from './routes/Dev'
 import GameTopup from './routes/GameTopup'
 import Home from './routes/Home'
 import Ids from './routes/Ids'
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="vouchers" element={<Vouchers />} />
           <Route path="cart" element={<Cart />} />
           <Route path="orders" element={<Orders />} />
+          <Route path="dev" element={<Dev />} />
         </Route>
       </Routes>
     </BrowserRouter>
