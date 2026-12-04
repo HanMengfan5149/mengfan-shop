@@ -33,6 +33,16 @@ export function idLabel(game: Game): string {
   return 'UID'
 }
 
+/**
+ * Normalises a pasted or blurred ID before validation.
+ * Numeric IDs drop spaces and dashes; other kinds are only trimmed, so
+ * mistakes stay visible to the user instead of being silently rewritten.
+ */
+export function normalizeUid(raw: string, game: Game): string {
+  if (game.idKind !== 'numeric') return raw.trim()
+  return raw.replace(/[\s-]/g, '')
+}
+
 function numericError(game: Game, length: number): UidResult {
   const tooShort = length < game.uidMin
   const suffix = tooShort ? '' : ' (ยาวเกินไป)'

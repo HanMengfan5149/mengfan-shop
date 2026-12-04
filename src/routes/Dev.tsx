@@ -9,6 +9,7 @@ import PackageButton from '../components/PackageButton'
 import PageShell from '../components/PageShell'
 import StepHeader from '../components/StepHeader'
 import Toast from '../components/Toast'
+import TopUpFlow from '../components/TopUpFlow'
 import { ACCOUNTS } from '../data/accounts'
 import { GAMES } from '../data/games'
 
@@ -160,6 +161,13 @@ export default function Dev() {
               toast ผิดพลาด
             </button>
           </div>
+        </Section>
+
+        <Section
+          title="TopUpFlow"
+          description="โฟลว์ 5 ขั้นตอน — ปุ่มตรวจสอบจะโฟกัสช่องแรกที่ยังผิด แล้วจึงเปิด dialog"
+        >
+          <TopUpFlow initialGame={GAMES[0]} />
         </Section>
       </div>
 
