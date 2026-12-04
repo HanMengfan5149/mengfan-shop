@@ -1,7 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import Mascot from './Mascot'
 
 const links = [
   { to: '/', label: 'หน้าแรก' },
@@ -34,10 +33,9 @@ export default function Navbar() {
         <Link
           to="/"
           aria-label="Mengfan หน้าแรก"
-          className="flex items-center gap-2 text-ink"
+          className="inline-flex h-11 items-center text-ink"
         >
-          <Mascot className="size-8" />
-          <span className="font-display text-lg font-semibold tracking-[0.08em]">
+          <span className="font-display text-lg font-semibold tracking-[0.2em]">
             MENGFAN
           </span>
         </Link>

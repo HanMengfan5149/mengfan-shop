@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import Mascot from './Mascot'
 
 const columns = [
   {
@@ -28,10 +27,9 @@ export default function Footer() {
             <Link
               to="/"
               aria-label="Mengfan หน้าแรก"
-              className="inline-flex items-center gap-2 text-ink"
+              className="inline-flex h-11 items-center text-ink"
             >
-              <Mascot className="size-12" />
-              <span className="font-display text-lg font-semibold tracking-[0.08em]">
+              <span className="font-display text-lg font-semibold tracking-[0.2em]">
                 MENGFAN
               </span>
             </Link>

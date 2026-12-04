@@ -1,31 +1,37 @@
 @import 'tailwindcss';
 
-/* Dark, warm arcade palette from DESIGN.md. Tokens are declared once here;
-   never hard-code colours inside components. */
+/* Restrained, muted dark palette from DESIGN.md Part B (provisional).
+   Tokens are declared once here; never hard-code colours inside components. */
 @theme {
   --font-sans: 'Prompt', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Mitr', 'Prompt', ui-sans-serif, sans-serif;
 
-  --color-bg: #120d0b;
-  --color-surface: #1c1411;
-  --color-surface-2: #261a15;
-  --color-line: #3a2a22;
-  --color-ink: #fff4ea;
-  --color-mute: #b8a496;
+  --color-bg: #121110;
+  --color-surface: #1a1816;
+  --color-surface-2: #221f1c;
+  --color-line: #2e2a26;
+  --color-ink: #f2ede6;
+  --color-mute: #9a9189;
 
-  --color-primary: #ff6b1a;
-  --color-primary-hover: #ff8438;
-  --color-gold: #ffc83d;
-  --color-danger: #ff3d4f;
-  --color-success: #35d07f;
-  --color-on-primary: #120d0b;
+  --color-accent: #e0762f;
+  --color-accent-hover: #ec8944;
+  --color-highlight: #cfae5a;
+  --color-danger: #d96a5f;
+  --color-success: #4aa874;
+  --color-on-accent: #17100a;
 
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-badge: 999px;
+  /* TODO: remove in Task 11/12 — legacy alias, use accent instead */
+  --color-primary: var(--color-accent);
+  /* TODO: remove in Task 11/12 — legacy alias, use accent-hover instead */
+  --color-primary-hover: var(--color-accent-hover);
+  /* TODO: remove in Task 11/12 — legacy alias, use highlight instead */
+  --color-gold: var(--color-highlight);
+  /* TODO: remove in Task 11/12 — legacy alias, use on-accent instead */
+  --color-on-primary: var(--color-on-accent);
 
-  --shadow-glow:
-    0 0 0 1px var(--color-primary), 0 10px 40px -10px var(--color-primary);
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --radius-badge: 2px;
 }
 
 :root {
@@ -50,14 +56,13 @@
   }
 
   ::selection {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-highlight);
     outline-offset: 2px;
-    border-radius: 4px;
   }
 }
 
