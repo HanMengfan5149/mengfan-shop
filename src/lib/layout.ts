@@ -1,11 +1,15 @@
+import { getAccount } from '../data/accounts'
 import { isGameId } from '../data/games'
 
-/** Shared mobile clearance for TopUpFlow's fixed summary bar. */
+/** Shared mobile clearance for fixed summary / buy bars. */
 export const MOBILE_BAR_CLEARANCE = 'pb-28 md:pb-0'
 
-/** Routes that render TopUpFlow's fixed mobile summary bar. */
+/** Routes that render a fixed mobile bar above the footer. */
 export function hasMobileSummaryBar(pathname: string): boolean {
   if (pathname === '/') return true
   const segments = pathname.split('/').filter(Boolean)
-  return segments.length === 2 && segments[0] === 'topup' && isGameId(segments[1])
+  if (segments.length !== 2) return false
+  if (segments[0] === 'topup') return isGameId(segments[1])
+  if (segments[0] === 'ids') return getAccount(segments[1]) !== undefined
+  return false
 }

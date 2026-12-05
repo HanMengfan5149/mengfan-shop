@@ -22,10 +22,18 @@ export function formatDelivery(minutes: number): string {
   return `ประมาณ ${minutes} นาที`
 }
 
+const dateFormat = new Intl.DateTimeFormat('th-TH', { dateStyle: 'medium' })
+
 const dateTimeFormat = new Intl.DateTimeFormat('th-TH', {
   dateStyle: 'medium',
   timeStyle: 'short',
 })
+
+/** ISO timestamp -> Thai date, or `—` when the value is invalid. */
+export function formatDate(iso: string): string {
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? '—' : dateFormat.format(date)
+}
 
 /** ISO timestamp -> Thai date + time, or `—` when the value is invalid. */
 export function formatDateTime(iso: string): string {

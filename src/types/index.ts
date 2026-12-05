@@ -50,6 +50,8 @@ export type Account = {
   readonly stock: number
   readonly warrantyDays: number
   readonly deliveryMinutes: number
+  /** ISO timestamp used by the marketplace "newest" sort. */
+  readonly listedAt: string
   readonly verifiedChecklist: readonly string[]
 }
 

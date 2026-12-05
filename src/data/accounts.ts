@@ -26,6 +26,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 1,
     warrantyDays: 14,
     deliveryMinutes: 30,
+    listedAt: '2026-11-28T12:00:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST, 'แรงก์ Immortal 2 ยืนยันจากภาพหน้าจอ'],
   },
   {
@@ -38,6 +39,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 3,
     warrantyDays: 7,
     deliveryMinutes: 15,
+    listedAt: '2026-12-01T13:10:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST],
   },
   {
@@ -50,6 +52,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 2,
     warrantyDays: 7,
     deliveryMinutes: 15,
+    listedAt: '2026-11-22T15:25:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST, 'ตรวจประวัติการแบนจากในเกมแล้ว'],
   },
   {
@@ -62,6 +65,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 0,
     warrantyDays: 7,
     deliveryMinutes: 5,
+    listedAt: '2026-11-15T09:30:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST],
   },
   {
@@ -74,6 +78,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 1,
     warrantyDays: 30,
     deliveryMinutes: 60,
+    listedAt: '2026-11-30T10:15:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST, 'ยืนยันเซิร์ฟเวอร์ Asia จากหน้าโปรไฟล์'],
   },
   {
@@ -86,6 +91,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 1,
     warrantyDays: 30,
     deliveryMinutes: 60,
+    listedAt: '2026-11-26T11:10:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST],
   },
   {
@@ -98,6 +104,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 1,
     warrantyDays: 14,
     deliveryMinutes: 45,
+    listedAt: '2026-12-03T16:05:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST, 'ยืนยันแรงก์จากภาพหน้าจอในเกม'],
   },
   {
@@ -110,6 +117,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 2,
     warrantyDays: 14,
     deliveryMinutes: 30,
+    listedAt: '2026-12-02T09:40:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST, 'ยืนยัน Server ID 2001 แล้ว'],
   },
   {
@@ -122,6 +130,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 5,
     warrantyDays: 7,
     deliveryMinutes: 15,
+    listedAt: '2026-11-29T17:30:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST],
   },
   {
@@ -134,6 +143,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 2,
     warrantyDays: 14,
     deliveryMinutes: 30,
+    listedAt: '2026-11-27T14:45:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST],
   },
   {
@@ -146,6 +156,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 0,
     warrantyDays: 7,
     deliveryMinutes: 30,
+    listedAt: '2026-11-20T10:05:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST, 'ยืนยันแรงก์จากภาพหน้าจอในเกม'],
   },
   {
@@ -158,6 +169,7 @@ export const ACCOUNTS: readonly AccountRow[] = [
     stock: 4,
     warrantyDays: 7,
     deliveryMinutes: 10,
+    listedAt: '2026-12-04T11:20:00+07:00',
     verifiedChecklist: [...STANDARD_VERIFIED_CHECKLIST],
   },
 ]
