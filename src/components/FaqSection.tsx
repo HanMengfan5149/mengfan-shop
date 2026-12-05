@@ -1,21 +1,30 @@
+import type { ReactNode } from 'react'
 import type { FaqItem } from '../data/home'
 import SectionHeader from './SectionHeader'
 
 type FaqSectionProps = {
   items: readonly FaqItem[]
+  title?: string
+  description?: string
+  /** Small status label next to the title, e.g. "ข้อมูลตัวอย่าง". */
+  badge?: ReactNode
+  id?: string
 }
 
 /** Native details/summary accordion, keyboard accessible without extra JS. */
-export default function FaqSection({ items }: FaqSectionProps) {
+export default function FaqSection({
+  items,
+  title = 'คำถามที่พบบ่อย',
+  description = 'เรื่อง UID เวลาส่งมอบ ประกันไอดี และช่องทางติดต่อ',
+  badge,
+  id = 'faq',
+}: FaqSectionProps) {
   if (items.length === 0) return null
 
   return (
-    <section id="faq" className="border-t border-line bg-surface/40">
+    <section id={id} className="border-t border-line bg-surface/40">
       <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
-        <SectionHeader
-          title="คำถามที่พบบ่อย"
-          description="เรื่อง UID เวลาส่งมอบ ประกันไอดี และช่องทางติดต่อ"
-        />
+        <SectionHeader title={title} description={description} badge={badge} />
 
         <div className="mt-6 divide-y divide-line rounded-card border border-line bg-surface">
           {items.map((item) => (

@@ -1,3 +1,4 @@
+import { MOBILE_BAR_CLEARANCE } from '../lib/layout'
 import { useTopUpFlow } from '../lib/useTopUpFlow'
 import type { Game } from '../types'
 import ContactField from './ContactField'
@@ -16,6 +17,8 @@ type TopUpFlowProps = {
   className?: string
   /** Gallery/preview switch; the real pages always show the mobile bar. */
   showMobileBar?: boolean
+  /** Reserve space below the flow when it is the last block above the footer. */
+  reserveMobileBarSpace?: boolean
 }
 
 /** One-page top-up flow from DESIGN.md Part A, steps 1–5. */
@@ -23,6 +26,7 @@ export default function TopUpFlow({
   initialGame,
   className = '',
   showMobileBar = true,
+  reserveMobileBarSpace = true,
 }: TopUpFlowProps) {
   const flow = useTopUpFlow(initialGame)
 
@@ -41,7 +45,9 @@ export default function TopUpFlow({
   }
 
   return (
-    <div className={`space-y-6 pb-28 md:pb-0 ${className}`}>
+    <div
+      className={`space-y-6 ${reserveMobileBarSpace ? MOBILE_BAR_CLEARANCE : ''} ${className}`}
+    >
       <GamePicker
         selected={flow.game}
         onSelect={flow.pickGame}
