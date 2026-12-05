@@ -24,7 +24,7 @@ export function useTopUpFlow(initialGame?: Game) {
   const [packError, setPackError] = useState<string | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [order, setOrder] = useState<MockOrder | null>(null)
-  const [toastOpen, setToastOpen] = useState(false)
+  const [toast, setToast] = useState<{ message: string; tone: 'success' | 'danger' } | null>(null)
 
   const searchInputRef = useRef<HTMLInputElement>(null)
   const uidInputRef = useRef<HTMLInputElement>(null)
@@ -73,6 +73,8 @@ export function useTopUpFlow(initialGame?: Game) {
     setAttempted(false)
     setGameError(null)
     setPackError(null)
+    // The picker (and the focused game button) unmounts; hand focus to the next step.
+    requestAnimationFrame(() => uidInputRef.current?.focus())
   }
 
   function pickPack(index: number) {
@@ -133,17 +135,19 @@ export function useTopUpFlow(initialGame?: Game) {
   async function copyOrderNumber() {
     if (!order) return
     try {
+      if (!navigator.clipboard) throw new Error('clipboard-unavailable')
       await navigator.clipboard.writeText(order.id)
+      setToast({ message: 'คัดลอกเลขคำสั่งซื้อแล้ว', tone: 'success' })
     } catch {
-      // Clipboard can be blocked; the number stays visible on screen.
+      // Clipboard can be blocked: keep the number in the message for manual copy.
+      setToast({ message: `คัดลอกไม่สำเร็จ เลขคำสั่งซื้อ ${order.id}`, tone: 'danger' })
     }
-    setToastOpen(true)
   }
 
   function restart() {
     setOrder(null)
     setGame(initialGame ?? null)
-    setPickerOpen(initialGame === undefined)
+    setPickerOpen(true)
     setUid('')
     setServer('')
     setPackIndex(null)
@@ -155,7 +159,9 @@ export function useTopUpFlow(initialGame?: Game) {
     setGameError(null)
     setPackError(null)
     setDialogOpen(false)
-    setToastOpen(false)
+    setToast(null)
+    // Fresh order starts at step 1; the success screen unmounted the search field.
+    requestAnimationFrame(() => focusField(searchInputRef.current))
   }
 
   return {
@@ -188,8 +194,8 @@ export function useTopUpFlow(initialGame?: Game) {
     closeDialog: () => setDialogOpen(false),
     confirmOrder,
     order,
-    toastOpen,
-    closeToast: () => setToastOpen(false),
+    toast,
+    closeToast: () => setToast(null),
     copyOrderNumber,
     restart,
     uidInputRef,

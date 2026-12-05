@@ -21,6 +21,13 @@ export default function ServerField({
 }: ServerFieldProps) {
   const selectId = useId()
   const hintId = useId()
+  const valid = value !== ''
+  const border = error ? 'border-danger' : valid ? 'border-success' : 'border-line'
+  const focusBorder = error
+    ? 'focus:border-danger'
+    : valid
+      ? 'focus:border-success'
+      : 'focus:border-mute/60'
 
   return (
     <div className="mt-4">
@@ -35,9 +42,7 @@ export default function ServerField({
         aria-describedby={error ? hintId : undefined}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
-        className={`mt-2 min-h-11 w-full rounded-control border bg-surface px-3 text-sm text-ink ${
-          error ? 'border-danger' : 'border-line'
-        }`}
+        className={`mt-2 min-h-11 w-full rounded-control border bg-surface px-3 text-sm text-ink ${border} ${focusBorder}`}
       >
         <option value="">เลือกเซิร์ฟเวอร์</option>
         {game.servers?.map((item) => (
@@ -47,7 +52,7 @@ export default function ServerField({
         ))}
       </select>
       {error && (
-        <p id={hintId} className="mt-2 text-[13px] text-danger">
+        <p id={hintId} aria-live="polite" className="mt-2 text-[13px] text-danger">
           {error}
         </p>
       )}

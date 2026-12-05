@@ -24,6 +24,8 @@ export type Pack = {
 export type Game = {
   readonly id: string
   readonly name: string
+  /** Thai names and common abbreviations used for search only, never displayed. */
+  readonly aliases?: readonly string[]
   readonly currency: string
   readonly category: GameCategory
   readonly idKind: IdKind

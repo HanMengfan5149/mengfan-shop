@@ -36,11 +36,20 @@ export default function GamePicker({
   const searchId = useId()
 
   const needle = query.trim().toLowerCase()
-  const visible = GAMES.filter(
-    (game) =>
-      (category === null || game.category === category) &&
-      (needle === '' || game.name.toLowerCase().includes(needle)),
-  )
+  const visible = GAMES.filter((game) => {
+    if (category !== null && game.category !== category) return false
+    if (needle === '') return true
+    return (
+      game.name.toLowerCase().includes(needle) ||
+      (game.aliases?.some((alias) => alias.toLowerCase().includes(needle)) ?? false)
+    )
+  })
+
+  /** Opening must not drop keyboard focus: the action button unmounts. */
+  function openPicker() {
+    onOpenChange(true)
+    requestAnimationFrame(() => searchInputRef.current?.focus())
+  }
 
   return (
     <section>
@@ -52,7 +61,7 @@ export default function GamePicker({
           open ? undefined : (
             <button
               type="button"
-              onClick={() => onOpenChange(true)}
+              onClick={openPicker}
               className="inline-flex min-h-11 items-center text-[13px] font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
             >
               เปลี่ยนเกม
@@ -92,7 +101,7 @@ export default function GamePicker({
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div role="group" aria-label="หมวดหมู่เกม" className="flex flex-wrap gap-2">
             <FilterChip active={category === null} onClick={() => setCategory(null)}>
               ทั้งหมด
             </FilterChip>
@@ -105,10 +114,10 @@ export default function GamePicker({
 
           {visible.length === 0 ? (
             <p className="rounded-control border border-line bg-surface px-3 py-4 text-[13px] text-mute">
-              ไม่พบเกมที่ค้นหา ลองพิมพ์ชื่อเกมเป็นภาษาอังกฤษ
+              ไม่พบเกมที่ค้นหา ลองพิมพ์ชื่อเกมหรือชื่อย่อ
             </p>
           ) : (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div role="group" aria-label="รายชื่อเกม" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {visible.map((game) => {
                 const isSelected = selected?.id === game.id
                 return (

@@ -22,6 +22,15 @@ const DEV_GAMES = [
   { game: GAMES[9], badge: 'NEW' as const },
 ]
 
+function devGame(id: string) {
+  const game = GAMES.find((item) => item.id === id)
+  if (!game) throw new Error(`Missing preview game: ${id}`)
+  return game
+}
+
+const VALORANT = devGame('valorant')
+const ROBLOX = devGame('roblox')
+
 type DialogName = 'plain' | 'warning' | null
 type ToastState = { message: string; tone: 'success' | 'danger' } | null
 
@@ -111,7 +120,7 @@ export default function Dev() {
             <StepHeader
               step={2}
               title="กรอก UID"
-              description="ไม่ต้องใช้รหัสผ่านเกม"
+              description="ตรวจสอบให้ตรงกับบัญชีในเกม"
               action={
                 <Link
                   to="/topup"
@@ -165,9 +174,22 @@ export default function Dev() {
 
         <Section
           title="TopUpFlow"
-          description="โฟลว์ 5 ขั้นตอน — ปุ่มตรวจสอบจะโฟกัสช่องแรกที่ยังผิด แล้วจึงเปิด dialog"
+          description="โฟลว์ 7 ขั้นตอน — ปุ่มตรวจสอบจะโฟกัสช่องแรกที่ยังผิด แล้วจึงเปิด dialog (ตัวอย่างที่ 2–4 ซ่อนแถบสรุปมือถือเพื่อไม่ให้ซ้อนกัน)"
         >
-          <TopUpFlow initialGame={GAMES[0]} />
+          <div className="space-y-8">
+            <Preview title="ROV — UID ตัวเลข">
+              <TopUpFlow initialGame={rov} />
+            </Preview>
+            <Preview title="ยังไม่เลือกเกม">
+              <TopUpFlow showMobileBar={false} />
+            </Preview>
+            <Preview title="Valorant — Riot ID + เซิร์ฟเวอร์">
+              <TopUpFlow initialGame={VALORANT} showMobileBar={false} />
+            </Preview>
+            <Preview title="Roblox — Username">
+              <TopUpFlow initialGame={ROBLOX} showMobileBar={false} />
+            </Preview>
+          </div>
         </Section>
       </div>
 
@@ -224,6 +246,15 @@ function Section({
       {description && <p className="mt-1 text-[13px] text-mute">{description}</p>}
       <div className="mt-4">{children}</div>
     </section>
+  )
+}
+
+function Preview({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className="text-[13px] font-medium text-mute">{title}</h3>
+      <div className="mt-2">{children}</div>
+    </div>
   )
 }
 

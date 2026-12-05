@@ -46,7 +46,7 @@ export default function Toast({
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed inset-x-4 bottom-4 z-60 flex justify-center sm:inset-x-auto sm:end-6 sm:bottom-6 sm:justify-end"
+      className="pointer-events-none fixed inset-x-4 bottom-24 z-60 flex justify-center sm:inset-x-auto sm:end-6 sm:justify-end md:bottom-6"
     >
       {open && (
         <div

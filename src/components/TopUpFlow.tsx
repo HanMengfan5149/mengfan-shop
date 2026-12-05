@@ -14,10 +14,16 @@ type TopUpFlowProps = {
   /** Preselected game, e.g. from `/topup/:gameId`. */
   initialGame?: Game
   className?: string
+  /** Gallery/preview switch; the real pages always show the mobile bar. */
+  showMobileBar?: boolean
 }
 
 /** One-page top-up flow from DESIGN.md Part A, steps 1–5. */
-export default function TopUpFlow({ initialGame, className = '' }: TopUpFlowProps) {
+export default function TopUpFlow({
+  initialGame,
+  className = '',
+  showMobileBar = true,
+}: TopUpFlowProps) {
   const flow = useTopUpFlow(initialGame)
 
   if (flow.order) {
@@ -25,9 +31,9 @@ export default function TopUpFlow({ initialGame, className = '' }: TopUpFlowProp
       <div className={className}>
         <TopUpSuccess order={flow.order} onCopy={flow.copyOrderNumber} onRestart={flow.restart} />
         <Toast
-          open={flow.toastOpen}
-          message="คัดลอกเลขคำสั่งซื้อแล้ว"
-          tone="success"
+          open={flow.toast !== null}
+          message={flow.toast?.message ?? ''}
+          tone={flow.toast?.tone}
           onClose={flow.closeToast}
         />
       </div>
@@ -62,7 +68,7 @@ export default function TopUpFlow({ initialGame, className = '' }: TopUpFlowProp
         />
       ) : (
         <section>
-          <StepHeader step={2} title="กรอก UID" description="ไม่ต้องใช้รหัสผ่านเกม" />
+          <StepHeader step={2} title="กรอก UID" />
           <p className="mt-3 text-[13px] text-mute">เลือกเกมก่อนเพื่อกรอก UID</p>
         </section>
       )}
@@ -84,7 +90,12 @@ export default function TopUpFlow({ initialGame, className = '' }: TopUpFlowProp
         inputRef={flow.contactInputRef}
       />
 
-      <TopUpSummary rows={flow.summaryRows} total={flow.total} onCheckout={flow.checkDetails} />
+      <TopUpSummary
+        rows={flow.summaryRows}
+        total={flow.total}
+        onCheckout={flow.checkDetails}
+        showMobileBar={showMobileBar}
+      />
 
       <TopUpConfirm
         open={flow.dialogOpen}

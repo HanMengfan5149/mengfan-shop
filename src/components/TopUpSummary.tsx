@@ -9,10 +9,17 @@ type TopUpSummaryProps = {
   total: number | null
   /** Always clickable; the flow validates and focuses the first problem. */
   onCheckout: () => void
+  /** Hidden in the /dev gallery so several previews do not stack fixed bars. */
+  showMobileBar?: boolean
 }
 
 /** Step 5: always-visible total + primary action, plus a mobile sticky bar. */
-export default function TopUpSummary({ rows, total, onCheckout }: TopUpSummaryProps) {
+export default function TopUpSummary({
+  rows,
+  total,
+  onCheckout,
+  showMobileBar = true,
+}: TopUpSummaryProps) {
   const reduceMotion = useReducedMotion()
 
   const price = (
@@ -61,21 +68,23 @@ export default function TopUpSummary({ rows, total, onCheckout }: TopUpSummaryPr
         </button>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-        <div className="mx-auto flex max-w-6xl items-center gap-3">
-          <div className="min-w-0">
-            <p className="text-[13px] text-mute">รวม</p>
-            <p className="text-lg leading-tight">{price}</p>
+      {showMobileBar && (
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+          <div className="mx-auto flex max-w-6xl items-center gap-3">
+            <div className="min-w-0">
+              <p className="text-[13px] text-mute">รวม</p>
+              <p className="text-lg leading-tight">{price}</p>
+            </div>
+            <button
+              type="button"
+              onClick={onCheckout}
+              className="ms-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-control bg-accent px-4 text-sm font-semibold text-on-accent transition-colors duration-150 hover:bg-accent-hover active:scale-[0.97]"
+            >
+              ตรวจสอบและชำระเงิน
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onCheckout}
-            className="ms-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-control bg-accent px-4 text-sm font-semibold text-on-accent transition-colors duration-150 hover:bg-accent-hover active:scale-[0.97]"
-          >
-            ตรวจสอบและชำระเงิน
-          </button>
         </div>
-      </div>
+      )}
     </section>
   )
 }

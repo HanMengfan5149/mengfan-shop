@@ -48,6 +48,12 @@ export default function UidField({
 
   const numeric = game.idKind === 'numeric'
   const inputBorder = uidError ? 'border-danger' : uidValid ? 'border-success' : 'border-line'
+  const focusBorder = uidError
+    ? 'focus:border-danger'
+    : uidValid
+      ? 'focus:border-success'
+      : 'focus:border-mute/60'
+  const describedBy = helpOpen ? `${hintId} ${helpId}` : hintId
 
   function handlePaste(event: ClipboardEvent<HTMLInputElement>) {
     const element = event.currentTarget
@@ -68,7 +74,11 @@ export default function UidField({
 
   return (
     <section>
-      <StepHeader step={2} title={`กรอก ${idLabel(game)}`} description="ไม่ต้องใช้รหัสผ่านเกม" />
+      <StepHeader
+        step={2}
+        title={`กรอก ${idLabel(game)}`}
+        description="ตรวจสอบให้ตรงกับบัญชีในเกม"
+      />
 
       <div className="mt-3">
         <div className="flex items-center justify-between gap-3">
@@ -87,14 +97,13 @@ export default function UidField({
           </button>
         </div>
 
-        {helpOpen && (
-          <p
-            id={helpId}
-            className="mt-2 rounded-control border border-line bg-surface-2 p-3 text-[13px] leading-relaxed text-mute"
-          >
-            {game.uidHelp}
-          </p>
-        )}
+        <p
+          id={helpId}
+          hidden={!helpOpen}
+          className="mt-2 rounded-control border border-line bg-surface-2 p-3 text-[13px] leading-relaxed text-mute"
+        >
+          {game.uidHelp}
+        </p>
 
         <input
           id={inputId}
@@ -108,16 +117,17 @@ export default function UidField({
           autoCorrect="off"
           spellCheck={false}
           aria-invalid={uidError ? true : undefined}
-          aria-describedby={hintId}
+          aria-describedby={describedBy}
           onChange={(event) => onUidChange(event.target.value)}
           onPaste={handlePaste}
           onBlur={handleBlur}
           placeholder={numeric ? `${game.uidMin}–${game.uidMax} หลัก` : idLabel(game)}
-          className={`mt-2 min-h-11 w-full rounded-control border bg-surface px-3 text-sm text-ink tabular-nums placeholder:text-mute focus:border-mute/60 ${inputBorder}`}
+          className={`mt-2 min-h-11 w-full rounded-control border bg-surface px-3 text-sm text-ink tabular-nums placeholder:text-mute ${inputBorder} ${focusBorder}`}
         />
 
         <p
           id={hintId}
+          aria-live="polite"
           className={`mt-2 text-[13px] leading-relaxed ${
             uidError ? 'text-danger' : uidValid ? 'text-success' : 'text-mute'
           }`}

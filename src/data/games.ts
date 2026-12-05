@@ -9,6 +9,7 @@ const GAME_DATA = [
   {
     id: 'rov',
     name: 'ROV',
+    aliases: ['โรฟ', 'rov', 'ro'],
     currency: 'เพชร',
     category: 'MOBA',
     idKind: 'numeric',
@@ -29,6 +30,7 @@ const GAME_DATA = [
   {
     id: 'free-fire',
     name: 'Free Fire',
+    aliases: ['ฟรีไฟร์', 'ฟรีไฟ', 'ff'],
     currency: 'เพชร',
     category: 'Battle Royale',
     idKind: 'numeric',
@@ -49,6 +51,7 @@ const GAME_DATA = [
   {
     id: 'pubg-mobile',
     name: 'PUBG Mobile',
+    aliases: ['พับจี', 'พับจีโมบาย', 'pubg'],
     currency: 'UC',
     category: 'Battle Royale',
     idKind: 'numeric',
@@ -69,6 +72,7 @@ const GAME_DATA = [
   {
     id: 'valorant',
     name: 'Valorant',
+    aliases: ['วาโลแรนท์', 'valo'],
     currency: 'VP',
     category: 'FPS',
     idKind: 'riot-id',
@@ -90,6 +94,7 @@ const GAME_DATA = [
   {
     id: 'genshin-impact',
     name: 'Genshin Impact',
+    aliases: ['เกนชิน', 'เกนชินอิมแพกต์', 'genshin'],
     currency: 'Genesis Crystal',
     category: 'RPG',
     idKind: 'numeric',
@@ -111,6 +116,7 @@ const GAME_DATA = [
   {
     id: 'honkai-star-rail',
     name: 'Honkai: Star Rail',
+    aliases: ['ฮอนไก', 'สตาร์เรล', 'honkai', 'hsr'],
     currency: 'Oneiric Shard',
     category: 'RPG',
     idKind: 'numeric',
@@ -132,6 +138,7 @@ const GAME_DATA = [
   {
     id: 'mobile-legends',
     name: 'Mobile Legends',
+    aliases: ['โมบายเลเจนด์', 'มือถือเลเจนด์', 'mlbb', 'ml'],
     currency: 'เพชร',
     category: 'MOBA',
     idKind: 'numeric',
@@ -153,6 +160,7 @@ const GAME_DATA = [
   {
     id: 'roblox',
     name: 'Roblox',
+    aliases: ['รอบล็อกซ์', 'roblox'],
     currency: 'Robux',
     category: 'Sandbox',
     idKind: 'username',
@@ -173,6 +181,7 @@ const GAME_DATA = [
   {
     id: 'codm',
     name: 'Call of Duty: Mobile',
+    aliases: ['โคด', 'ซีโอดีเอ็ม', 'codm', 'cod'],
     currency: 'CP',
     category: 'FPS',
     idKind: 'numeric',
@@ -193,6 +202,7 @@ const GAME_DATA = [
   {
     id: 'delta-force',
     name: 'Delta Force',
+    aliases: ['เดลต้า', 'delta'],
     currency: 'Delta Coin',
     category: 'FPS',
     idKind: 'numeric',
@@ -213,6 +223,7 @@ const GAME_DATA = [
   {
     id: 'honor-of-kings',
     name: 'Honor of Kings',
+    aliases: ['ออเนอร์ออฟคิงส์', 'honor', 'hok'],
     currency: 'Token',
     category: 'MOBA',
     idKind: 'numeric',
@@ -234,6 +245,7 @@ const GAME_DATA = [
   {
     id: 'garena-undawn',
     name: 'Garena Undawn',
+    aliases: ['อันดอว์น', 'เกรียน่า', 'undawn'],
     currency: 'Credits',
     category: 'RPG',
     idKind: 'numeric',

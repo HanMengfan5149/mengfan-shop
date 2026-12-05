@@ -21,6 +21,11 @@ export default function ContactField({
 }: ContactFieldProps) {
   const inputId = useId()
   const hintId = useId()
+  const focusBorder = error
+    ? 'focus:border-danger'
+    : valid
+      ? 'focus:border-success'
+      : 'focus:border-mute/60'
 
   return (
     <section>
@@ -39,7 +44,7 @@ export default function ContactField({
           ref={inputRef}
           type="text"
           value={value}
-          autoComplete="email"
+          autoComplete="off"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
@@ -48,12 +53,13 @@ export default function ContactField({
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
           placeholder="@lineid หรือ name@email.com"
-          className={`mt-2 min-h-11 w-full rounded-control border bg-surface px-3 text-sm text-ink placeholder:text-mute focus:border-mute/60 ${
+          className={`mt-2 min-h-11 w-full rounded-control border bg-surface px-3 text-sm text-ink placeholder:text-mute ${
             error ? 'border-danger' : valid ? 'border-success' : 'border-line'
-          }`}
+          } ${focusBorder}`}
         />
         <p
           id={hintId}
+          aria-live="polite"
           className={`mt-2 text-[13px] leading-relaxed ${
             error ? 'text-danger' : valid ? 'text-success' : 'text-mute'
           }`}
