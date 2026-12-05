@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useCart } from '../context/useCart'
 
 const links = [
   { to: '/', label: 'หน้าแรก' },
@@ -14,15 +15,14 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   [
     'rounded-control px-3 py-2 text-sm font-medium transition-colors',
     isActive
-      ? 'bg-surface-2 text-primary'
+      ? 'bg-surface-2 text-accent'
       : 'text-mute hover:bg-surface-2/60 hover:text-ink',
   ].join(' ')
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
-  // TODO: Task 6 — replace with the real count from CartContext.
-  const cartCount = 0
+  const { count: cartCount } = useCart()
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-xl">
@@ -53,14 +53,22 @@ export default function Navbar() {
         <Link
           to="/cart"
           onClick={() => setOpen(false)}
-          className="relative ms-auto grid size-10 place-items-center rounded-control border border-line bg-surface/80 text-mute transition-colors hover:border-primary hover:text-primary md:ms-2"
+          className="relative ms-auto grid size-10 place-items-center rounded-control border border-line bg-surface/80 text-mute transition-colors hover:border-accent hover:text-accent md:ms-2"
         >
-          <span className="sr-only">ตะกร้าสินค้า</span>
+          <span className="sr-only">
+            ตะกร้าสินค้า{cartCount > 0 ? ` ${cartCount} ชิ้น` : ''}
+          </span>
           <CartIcon />
           {cartCount > 0 && (
-            <span className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-badge bg-danger px-1 text-[11px] font-semibold text-on-primary">
-              {cartCount}
-            </span>
+            <motion.span
+              key={cartCount}
+              initial={reduce ? false : { scale: 0.8 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: reduce ? 0 : 0.15 }}
+              className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-badge bg-danger px-1 text-[11px] font-semibold text-on-accent"
+            >
+              {cartCount > 99 ? '99+' : cartCount}
+            </motion.span>
           )}
         </Link>
 
@@ -69,7 +77,7 @@ export default function Navbar() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="grid size-10 place-items-center rounded-control border border-line bg-surface/80 text-ink transition-colors hover:border-primary hover:text-primary md:hidden"
+          className="grid size-10 place-items-center rounded-control border border-line bg-surface/80 text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
         >
           <span className="sr-only">{open ? 'ปิดเมนู' : 'เปิดเมนู'}</span>
           <span aria-hidden="true" className="relative block h-3.5 w-4.5">
@@ -108,7 +116,7 @@ export default function Navbar() {
                       [
                         'block rounded-control px-3 py-2.5 text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-surface-2 text-primary'
+                          ? 'bg-surface-2 text-accent'
                           : 'text-mute hover:bg-surface-2/60 hover:text-ink',
                       ].join(' ')
                     }

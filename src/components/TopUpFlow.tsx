@@ -1,9 +1,11 @@
+import { useRef } from 'react'
 import { MOBILE_BAR_CLEARANCE } from '../lib/layout'
 import { useTopUpFlow } from '../lib/useTopUpFlow'
 import type { Game } from '../types'
 import ContactField from './ContactField'
 import GamePicker from './GamePicker'
 import PackagePicker from './PackagePicker'
+import PaymentMethodPicker from './PaymentMethodPicker'
 import StepHeader from './StepHeader'
 import Toast from './Toast'
 import TopUpConfirm from './TopUpConfirm'
@@ -21,14 +23,15 @@ type TopUpFlowProps = {
   reserveMobileBarSpace?: boolean
 }
 
-/** One-page top-up flow from DESIGN.md Part A, steps 1–5. */
+/** One-page top-up flow from DESIGN.md Part A, steps 1–6. */
 export default function TopUpFlow({
   initialGame,
   className = '',
   showMobileBar = true,
   reserveMobileBarSpace = true,
 }: TopUpFlowProps) {
-  const flow = useTopUpFlow(initialGame)
+  const paymentRef = useRef<HTMLDivElement>(null)
+  const flow = useTopUpFlow(initialGame, paymentRef)
 
   if (flow.order) {
     return (
@@ -96,6 +99,21 @@ export default function TopUpFlow({
         inputRef={flow.contactInputRef}
       />
 
+      <section>
+        <StepHeader
+          step={5}
+          title="ช่องทางชำระเงิน"
+          description="เลือกช่องทางจำลองก่อนตรวจสอบคำสั่งซื้อ"
+        />
+        <div ref={paymentRef} className="mt-3">
+          <PaymentMethodPicker
+            value={flow.paymentMethod}
+            onChange={flow.pickPayment}
+            error={flow.paymentError}
+          />
+        </div>
+      </section>
+
       <TopUpSummary
         rows={flow.summaryRows}
         total={flow.total}
@@ -111,6 +129,7 @@ export default function TopUpFlow({
         pack={flow.pack}
         contact={flow.contactValue}
         total={flow.total}
+        paymentMethod={flow.paymentMethod}
         onClose={flow.closeDialog}
         onConfirm={flow.confirmOrder}
       />

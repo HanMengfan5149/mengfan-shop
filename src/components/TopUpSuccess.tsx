@@ -1,21 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { formatNumber, formatTHB } from '../lib/format'
-import { idLabel } from '../lib/validate'
-import type { Game, Pack } from '../types'
+import { Link } from 'react-router-dom'
+import { formatTHB } from '../lib/format'
+import { paymentMethodLabel } from '../lib/payments'
+import type { Order } from '../types'
 import Badge from './Badge'
 
-export type MockOrder = {
-  id: string
-  game: Game
-  uid: string
-  server?: string
-  pack: Pack
-  contact: string
-  total: number
-}
-
 type TopUpSuccessProps = {
-  order: MockOrder
+  order: Order
   onCopy: () => void
   onRestart: () => void
 }
@@ -23,12 +14,11 @@ type TopUpSuccessProps = {
 /** Mock success screen: order number + delivery estimate. No real payment. */
 export default function TopUpSuccess({ order, onCopy, onRestart }: TopUpSuccessProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const item = order.items[0]
 
   useEffect(() => {
     headingRef.current?.focus()
   }, [])
-
-  const id = order.uid + (order.server ? ` · ${order.server}` : '')
 
   return (
     <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
@@ -54,24 +44,28 @@ export default function TopUpSuccess({ order, onCopy, onRestart }: TopUpSuccessP
       </div>
 
       <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[13px]">
-        <dt className="text-mute">เกม</dt>
-        <dd className="text-ink">{order.game.name}</dd>
-        <dt className="text-mute">{idLabel(order.game)}</dt>
-        <dd className="font-display break-all text-ink tabular-nums">{id}</dd>
-        <dt className="text-mute">แพ็กเกจ</dt>
-        <dd className="text-ink">
-          {formatNumber(order.pack.amount)} {order.game.currency}
-        </dd>
+        <dt className="text-mute">รายการ</dt>
+        <dd className="text-ink">{item?.label ?? '—'}</dd>
+        {item?.detail && (
+          <>
+            <dt className="text-mute">รายละเอียด</dt>
+            <dd className="font-display break-all text-ink tabular-nums">{item.detail}</dd>
+          </>
+        )}
+        <dt className="text-mute">ชำระผ่าน</dt>
+        <dd className="text-ink">{paymentMethodLabel(order.paymentMethod)}</dd>
         <dt className="text-mute">ยอดชำระ</dt>
         <dd className="font-display font-semibold text-accent tabular-nums">
           {formatTHB(order.total)}
         </dd>
       </dl>
 
-      <p className="mt-4 rounded-control border border-line bg-surface-2 p-3 text-[13px] leading-relaxed text-mute">
-        จัดส่งประมาณ 5–15 นาที หลังชำระเงิน และส่งใบเสร็จไปที่{' '}
-        <span className="break-all text-ink">{order.contact}</span>
-      </p>
+      {order.contact && (
+        <p className="mt-4 rounded-control border border-line bg-surface-2 p-3 text-[13px] leading-relaxed text-mute">
+          จัดส่งประมาณ 5–15 นาที หลังชำระเงิน และส่งใบเสร็จไปที่{' '}
+          <span className="break-all text-ink">{order.contact}</span>
+        </p>
+      )}
 
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <button
@@ -88,6 +82,12 @@ export default function TopUpSuccess({ order, onCopy, onRestart }: TopUpSuccessP
         >
           เริ่มรายการใหม่
         </button>
+        <Link
+          to="/orders"
+          className="inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-ink transition-colors duration-150 hover:border-mute/50"
+        >
+          ดูประวัติคำสั่งซื้อ
+        </Link>
       </div>
     </section>
   )

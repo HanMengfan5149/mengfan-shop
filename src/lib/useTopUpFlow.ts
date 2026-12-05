@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
-import type { MockOrder } from '../components/TopUpSuccess'
-import type { Game } from '../types'
+import { useRef, useState, type RefObject } from 'react'
+import { createOrderId, saveOrder } from '../lib/orders'
+import { paymentMethodLabel } from '../lib/payments'
+import type { Game, Order, PaymentMethod } from '../types'
 import { formatNumber } from './format'
 import { idLabel, validateContact, validateUid } from './validate'
 
@@ -9,21 +10,26 @@ import { idLabel, validateContact, validateUid } from './validate'
  * The submit button is never disabled: it validates in flow order and
  * focuses the first missing or invalid field.
  */
-export function useTopUpFlow(initialGame?: Game) {
+export function useTopUpFlow(
+  initialGame?: Game,
+  paymentRef?: RefObject<HTMLDivElement | null>,
+) {
   const [game, setGame] = useState<Game | null>(initialGame ?? null)
   const [pickerOpen, setPickerOpen] = useState(initialGame === undefined)
   const [uid, setUid] = useState('')
   const [server, setServer] = useState('')
   const [packIndex, setPackIndex] = useState<number | null>(null)
   const [contact, setContact] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null)
   const [attempted, setAttempted] = useState(false)
   const [uidTouched, setUidTouched] = useState(false)
   const [serverTouched, setServerTouched] = useState(false)
   const [contactTouched, setContactTouched] = useState(false)
   const [gameError, setGameError] = useState<string | null>(null)
   const [packError, setPackError] = useState<string | null>(null)
+  const [paymentError, setPaymentError] = useState<string | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [order, setOrder] = useState<MockOrder | null>(null)
+  const [order, setOrder] = useState<Order | null>(null)
   const [toast, setToast] = useState<{ message: string; tone: 'success' | 'danger' } | null>(null)
 
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -60,6 +66,7 @@ export function useTopUpFlow(initialGame?: Game) {
       value: game && pack ? `${formatNumber(pack.amount)} ${game.currency}` : '—',
     },
     { label: 'ติดต่อ', value: contactResult.ok ? contactValue : '—' },
+    { label: 'ชำระผ่าน', value: paymentMethodLabel(paymentMethod) },
   ]
 
   function pickGame(next: Game) {
@@ -80,6 +87,11 @@ export function useTopUpFlow(initialGame?: Game) {
   function pickPack(index: number) {
     setPackIndex(index)
     setPackError(null)
+  }
+
+  function pickPayment(method: PaymentMethod) {
+    setPaymentMethod(method)
+    setPaymentError(null)
   }
 
   function focusField(element: HTMLElement | null | undefined) {
@@ -115,20 +127,36 @@ export function useTopUpFlow(initialGame?: Game) {
       focusField(contactInputRef.current)
       return
     }
+    if (!paymentMethod) {
+      setPaymentError('เลือกช่องทางชำระเงินก่อน')
+      focusField(paymentRef?.current?.querySelector<HTMLInputElement>('input'))
+      return
+    }
     setDialogOpen(true)
   }
 
   function confirmOrder() {
-    if (!game || !pack) return
-    setOrder({
-      id: `MF-${String(Date.now()).slice(-8)}`,
-      game,
-      uid: uidValue,
-      server: game.needsServer ? server : undefined,
-      pack,
-      contact: contactValue,
+    if (!game || !pack || !paymentMethod) return
+
+    const nextOrder: Order = {
+      id: createOrderId(),
+      type: 'topup',
+      createdAt: new Date().toISOString(),
+      paymentMethod,
       total: pack.price,
-    })
+      contact: contactValue,
+      items: [
+        {
+          label: `${game.name} · ${formatNumber(pack.amount)} ${game.currency}`,
+          detail: `${idLabel(game)} ${uidValue}${game.needsServer && server ? ` · ${server}` : ''}`,
+          quantity: 1,
+          unitPrice: pack.price,
+        },
+      ],
+    }
+
+    saveOrder(nextOrder)
+    setOrder(nextOrder)
     setDialogOpen(false)
   }
 
@@ -152,12 +180,14 @@ export function useTopUpFlow(initialGame?: Game) {
     setServer('')
     setPackIndex(null)
     setContact('')
+    setPaymentMethod(null)
     setAttempted(false)
     setUidTouched(false)
     setServerTouched(false)
     setContactTouched(false)
     setGameError(null)
     setPackError(null)
+    setPaymentError(null)
     setDialogOpen(false)
     setToast(null)
     // Fresh order starts at step 1; the success screen unmounted the search field.
@@ -177,6 +207,9 @@ export function useTopUpFlow(initialGame?: Game) {
     setServer,
     contact,
     setContact,
+    paymentMethod,
+    pickPayment,
+    paymentError,
     pack,
     selectedPackIndex: packIndex,
     pickPack,

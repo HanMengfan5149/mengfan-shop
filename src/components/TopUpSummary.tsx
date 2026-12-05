@@ -13,7 +13,7 @@ type TopUpSummaryProps = {
   showMobileBar?: boolean
 }
 
-/** Step 5: always-visible total + primary action, plus a mobile sticky bar. */
+/** Step 6: always-visible total + primary action, plus a mobile sticky bar. */
 export default function TopUpSummary({
   rows,
   total,
@@ -39,7 +39,7 @@ export default function TopUpSummary({
   return (
     <section>
       <StepHeader
-        step={5}
+        step={6}
         title="ตรวจสอบและชำระเงิน"
         description="ตรวจสอบรายละเอียดก่อนกดยืนยัน"
       />

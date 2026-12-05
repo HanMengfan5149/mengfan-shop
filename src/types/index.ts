@@ -58,3 +58,44 @@ export type Voucher = {
   readonly name: string
   readonly values: readonly number[]
 }
+
+/** Mock-only payment choices. No real payment integration exists. */
+export type PaymentMethod = 'promptpay' | 'bank' | 'truemoney'
+
+/**
+ * Cart lines persist ids, face values and quantities only.
+ * Prices are always resolved from the current mock data.
+ * Account listings are one-off items, so their quantity is always 1.
+ */
+export type CartItem =
+  | {
+      readonly kind: 'account'
+      readonly accountId: string
+      readonly quantity: 1
+    }
+  | {
+      readonly kind: 'voucher'
+      readonly voucherId: string
+      readonly value: number
+      readonly quantity: number
+    }
+
+export type OrderType = 'topup' | 'account' | 'voucher'
+
+export type OrderItem = {
+  readonly label: string
+  readonly detail?: string
+  readonly quantity: number
+  readonly unitPrice: number
+}
+
+/** Saved to localStorage by top-up checkout and cart checkout. */
+export type Order = {
+  readonly id: string
+  readonly type: OrderType
+  readonly createdAt: string
+  readonly paymentMethod: PaymentMethod
+  readonly total: number
+  readonly items: readonly OrderItem[]
+  readonly contact?: string
+}

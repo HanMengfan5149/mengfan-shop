@@ -1,6 +1,7 @@
 import { formatNumber, formatTHB } from '../lib/format'
+import { paymentMethodLabel } from '../lib/payments'
 import { idLabel } from '../lib/validate'
-import type { Game, Pack } from '../types'
+import type { Game, Pack, PaymentMethod } from '../types'
 import ConfirmDialog from './ConfirmDialog'
 
 type TopUpConfirmProps = {
@@ -11,6 +12,7 @@ type TopUpConfirmProps = {
   pack: Pack | null
   contact: string
   total: number | null
+  paymentMethod: PaymentMethod | null
   onClose: () => void
   onConfirm: () => void
 }
@@ -24,6 +26,7 @@ export default function TopUpConfirm({
   pack,
   contact,
   total,
+  paymentMethod,
   onClose,
   onConfirm,
 }: TopUpConfirmProps) {
@@ -50,11 +53,17 @@ export default function TopUpConfirm({
         </dd>
         <dt className="text-mute">ติดต่อ</dt>
         <dd className="break-all text-ink">{contact}</dd>
+        <dt className="text-mute">ชำระผ่าน</dt>
+        <dd className="text-ink">{paymentMethodLabel(paymentMethod)}</dd>
         <dt className="text-mute">รวม</dt>
         <dd className="font-display font-semibold text-accent tabular-nums">
           {total === null ? '—' : formatTHB(total)}
         </dd>
       </dl>
+
+      <p className="mt-3 rounded-control border border-line bg-surface-2 p-3 text-[13px] leading-relaxed text-mute">
+        ข้อมูลจำลอง ไม่มีการตัดเงินจริง
+      </p>
     </ConfirmDialog>
   )
 }

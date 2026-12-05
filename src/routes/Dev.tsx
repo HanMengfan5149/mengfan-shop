@@ -10,8 +10,10 @@ import PageShell from '../components/PageShell'
 import StepHeader from '../components/StepHeader'
 import Toast from '../components/Toast'
 import TopUpFlow from '../components/TopUpFlow'
+import { useCart } from '../context/useCart'
 import { ACCOUNTS } from '../data/accounts'
 import { GAMES } from '../data/games'
+import { formatTHB } from '../lib/format'
 
 const RATIOS = ['16/6', '4/3', '3/4', '2/1', '5/1', '1/1']
 const BADGE_TONES: BadgeTone[] = ['neutral', 'accent', 'highlight', 'success', 'danger']
@@ -41,6 +43,22 @@ export default function Dev() {
   const [selectedPack, setSelectedPack] = useState<number | null>(2)
   const [dialog, setDialog] = useState<DialogName>(null)
   const [toast, setToast] = useState<ToastState>(null)
+  const cart = useCart()
+
+  function addDemoAccount() {
+    const result = cart.addAccount('val-ascendant-starter')
+    setToast({ message: result.message, tone: result.ok ? 'success' : 'danger' })
+  }
+
+  function addDemoVoucher() {
+    const result = cart.addVoucher('steam-wallet', 500)
+    setToast({ message: result.message, tone: result.ok ? 'success' : 'danger' })
+  }
+
+  function clearDemoCart() {
+    cart.clear()
+    setToast({ message: 'ล้างตะกร้าแล้ว', tone: 'success' })
+  }
 
   function confirmMockOrder() {
     setDialog(null)
@@ -168,6 +186,38 @@ export default function Dev() {
               className="inline-flex min-h-11 items-center rounded-control border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-mute/50"
             >
               toast ผิดพลาด
+            </button>
+          </div>
+        </Section>
+
+        <Section
+          title="Cart"
+          description="ทดสอบเพิ่มไอดีและบัตรลงตะกร้าโดยตรง — ตัวเลขบน badge ในเมนูจะเปลี่ยนตาม"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-[13px] text-mute">
+              ในตะกร้า {cart.count} ชิ้น · รวม {formatTHB(cart.subtotal)}
+            </p>
+            <button
+              type="button"
+              onClick={addDemoAccount}
+              className="inline-flex min-h-11 items-center rounded-control border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-mute/50"
+            >
+              เพิ่มไอดีตัวอย่าง
+            </button>
+            <button
+              type="button"
+              onClick={addDemoVoucher}
+              className="inline-flex min-h-11 items-center rounded-control border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-mute/50"
+            >
+              เพิ่มบัตร ฿500
+            </button>
+            <button
+              type="button"
+              onClick={clearDemoCart}
+              className="inline-flex min-h-11 items-center rounded-control px-4 text-sm font-medium text-mute transition-colors hover:text-ink"
+            >
+              ล้างตะกร้า
             </button>
           </div>
         </Section>
