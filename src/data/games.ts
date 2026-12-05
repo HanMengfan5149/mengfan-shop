@@ -277,6 +277,14 @@ export const GAME_CATEGORIES: readonly Game['category'][] = [
   'Sandbox',
 ]
 
+export const GAME_CATEGORY_LABELS: Record<Game['category'], string> = {
+  MOBA: 'MOBA',
+  FPS: 'FPS',
+  RPG: 'RPG',
+  'Battle Royale': 'แบทเทิลรอยัล',
+  Sandbox: 'แซนด์บ็อกซ์',
+}
+
 export function getGame(id: string): Game | undefined {
   return GAMES.find((game) => game.id === id)
 }

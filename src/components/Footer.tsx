@@ -1,4 +1,10 @@
 import { Link } from 'react-router-dom'
+import { MOBILE_BAR_CLEARANCE } from '../lib/layout'
+
+type FooterProps = {
+  /** Reserve space below the footer for TopUpFlow's fixed mobile bar. */
+  mobileBarClearance?: boolean
+}
 
 const columns = [
   {
@@ -18,9 +24,13 @@ const columns = [
   },
 ]
 
-export default function Footer() {
+export default function Footer({ mobileBarClearance = false }: FooterProps) {
   return (
-    <footer className="border-t border-line/70 bg-surface/40">
+    <footer
+      className={`border-t border-line/70 bg-surface/40 ${
+        mobileBarClearance ? MOBILE_BAR_CLEARANCE : ''
+      }`}
+    >
       <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
@@ -53,7 +63,7 @@ export default function Footer() {
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="text-sm text-mute transition-colors hover:text-primary"
+                      className="text-sm text-mute transition-colors hover:text-accent"
                     >
                       {link.label}
                     </Link>

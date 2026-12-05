@@ -8,6 +8,10 @@ type ArtSlotProps = {
   /** Fill later with real art; the slot keeps its size either way. */
   src?: string
   alt?: string
+  /** `contain` keeps transparent art (e.g. the mascot) inside the slot. */
+  fit?: 'cover' | 'contain'
+  /** Let the parent control the height instead of reserving `ratio`. */
+  stretch?: boolean
   className?: string
 }
 
@@ -20,6 +24,8 @@ export default function ArtSlot({
   label,
   src,
   alt = '',
+  fit = 'cover',
+  stretch = false,
   className = '',
 }: ArtSlotProps) {
   const [failed, setFailed] = useState(false)
@@ -28,14 +34,14 @@ export default function ArtSlot({
   return (
     <div
       className={`relative overflow-hidden rounded-control border border-line bg-surface-2 ${className}`}
-      style={{ aspectRatio: ratio }}
+      style={stretch ? undefined : { aspectRatio: ratio }}
     >
       {showImage ? (
         <img
           src={src}
           alt={alt}
           onError={() => setFailed(true)}
-          className="absolute inset-0 size-full object-cover"
+          className={`absolute inset-0 size-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
         />
       ) : (
         <span className="absolute inset-0 grid place-items-center px-2 text-center text-[13px] leading-snug text-mute">
